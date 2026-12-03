@@ -10,20 +10,21 @@ interface Skill {
   icon: string;
 }
 
-// Predefined classes for sphere colors (avoid inline styles)
+// Predefined classes for sphere colors (avoid inline styles).
+// Only skills listed here are shown in the floating-spheres strip.
 const sphereClassMap: Record<string, { bg: string; border: string }> = {
-  "Spring Boot": { bg: "bg-[#6DB33F]/10", border: "border-[#6DB33F]" },
-  MySQL: { bg: "bg-[#4479A1]/10", border: "border-[#4479A1]" },
-  "Spring Framework": { bg: "bg-[#6DB33F]/10", border: "border-[#6DB33F]" },
-  JavaScript: { bg: "bg-[#F7DF1E]/10", border: "border-[#F7DF1E]" },
-  Python: { bg: "bg-[#3776AB]/10", border: "border-[#3776AB]" },
   Java: { bg: "bg-[#007396]/10", border: "border-[#007396]" },
-  "Machine Learning": { bg: "bg-[#9D4EDD]/10", border: "border-[#9D4EDD]" },
-  "Web Development": { bg: "bg-[#5A189A]/10", border: "border-[#5A189A]" },
-  "Software Engineering": { bg: "bg-[#7B2CBF]/10", border: "border-[#7B2CBF]" },
-  "Data Science": { bg: "bg-[#C77DFF]/10", border: "border-[#C77DFF]" },
-  "Network Analysis": { bg: "bg-[#E0AAFF]/10", border: "border-[#E0AAFF]" },
-  "Functional Programming": { bg: "bg-[#3C096C]/10", border: "border-[#3C096C]" },
+  "Spring Boot": { bg: "bg-[#6DB33F]/10", border: "border-[#6DB33F]" },
+  "Apache Kafka": { bg: "bg-[#E0AAFF]/10", border: "border-[#E0AAFF]" },
+  "RESTful APIs & BFF": { bg: "bg-[#9D4EDD]/10", border: "border-[#9D4EDD]" },
+  "AWS (EKS)": { bg: "bg-[#FF9900]/10", border: "border-[#FF9900]" },
+  Docker: { bg: "bg-[#2496ED]/10", border: "border-[#2496ED]" },
+  Kubernetes: { bg: "bg-[#326CE5]/10", border: "border-[#326CE5]" },
+  PostgreSQL: { bg: "bg-[#4169E1]/10", border: "border-[#4169E1]" },
+  MySQL: { bg: "bg-[#4479A1]/10", border: "border-[#4479A1]" },
+  Redis: { bg: "bg-[#DC382D]/10", border: "border-[#DC382D]" },
+  TypeScript: { bg: "bg-[#3178C6]/10", border: "border-[#3178C6]" },
+  "React & Next.js": { bg: "bg-[#61DAFB]/10", border: "border-[#61DAFB]" },
 };
 
 const sphereSizeClass = (level: number) => {
@@ -37,93 +38,30 @@ const sphereSizeClass = (level: number) => {
 };
 
 const skills: Skill[] = [
-  {
-    name: "Spring Boot",
-    level: 90,
-    color: "#6DB33F",
-    category: "Backend",
-    icon: "🍃",
-  },
-  {
-    name: "MySQL",
-    level: 85,
-    color: "#4479A1",
-    category: "Backend",
-    icon: "🛢️",
-  },
-  {
-    name: "Spring Framework",
-    level: 80,
-    color: "#6DB33F",
-    category: "Backend",
-    icon: "🌱",
-  },
-  {
-    name: "JavaScript",
-    level: 75,
-    color: "#F7DF1E",
-    category: "Frontend",
-    icon: "📜",
-  },
-  {
-    name: "Python",
-    level: 70,
-    color: "#3776AB",
-    category: "Programming",
-    icon: "🐍",
-  },
-  {
-    name: "Java",
-    level: 85,
-    color: "#007396",
-    category: "Programming",
-    icon: "☕",
-  },
-  {
-    name: "Machine Learning",
-    level: 60,
-    color: "#9D4EDD",
-    category: "Data Science",
-    icon: "🤖",
-  },
-  {
-    name: "Web Development",
-    level: 80,
-    color: "#5A189A",
-    category: "Frontend",
-    icon: "🌐",
-  },
-  {
-    name: "Software Engineering",
-    level: 75,
-    color: "#7B2CBF",
-    category: "Development",
-    icon: "⚙️",
-  },
-  {
-    name: "Data Science",
-    level: 65,
-    color: "#C77DFF",
-    category: "Data Science",
-    icon: "📊",
-  },
-  {
-    name: "Network Analysis",
-    level: 60,
-    color: "#E0AAFF",
-    category: "Networking",
-    icon: "🔌",
-  },
-  {
-    name: "Functional Programming",
-    level: 70,
-    color: "#3C096C",
-    category: "Programming",
-    icon: "λ",
-  },
+  { name: "Java", level: 90, color: "#007396", category: "Backend", icon: "☕" },
+  { name: "Spring Boot", level: 90, color: "#6DB33F", category: "Backend", icon: "🍃" },
+  { name: "Apache Kafka", level: 75, color: "#E0AAFF", category: "Backend", icon: "📨" },
+  { name: "RESTful APIs & BFF", level: 85, color: "#9D4EDD", category: "Backend", icon: "🔗" },
+  { name: "Node.js & Express", level: 80, color: "#539E43", category: "Backend", icon: "🟩" },
+  { name: "OSGi", level: 70, color: "#7B2CBF", category: "Backend", icon: "🧩" },
+  { name: "AWS (EKS)", level: 75, color: "#FF9900", category: "Cloud & DevOps", icon: "☁️" },
+  { name: "Docker", level: 80, color: "#2496ED", category: "Cloud & DevOps", icon: "🐳" },
+  { name: "Kubernetes", level: 75, color: "#326CE5", category: "Cloud & DevOps", icon: "☸️" },
+  { name: "Git & CI/CD", level: 80, color: "#F05032", category: "Cloud & DevOps", icon: "🔁" },
+  { name: "PostgreSQL", level: 80, color: "#4169E1", category: "Databases", icon: "🐘" },
+  { name: "MySQL", level: 85, color: "#4479A1", category: "Databases", icon: "🛢️" },
+  { name: "MongoDB", level: 75, color: "#47A248", category: "Databases", icon: "🌿" },
+  { name: "Redis", level: 70, color: "#DC382D", category: "Databases", icon: "⚡" },
+  { name: "Vector Embeddings & MinHash/LSH", level: 65, color: "#C77DFF", category: "Databases", icon: "🧠" },
+  { name: "TypeScript", level: 85, color: "#3178C6", category: "Frontend", icon: "🔷" },
+  { name: "React & Next.js", level: 85, color: "#61DAFB", category: "Frontend", icon: "⚛️" },
+  { name: "Zustand, Zod & Redux", level: 75, color: "#5A189A", category: "Frontend", icon: "🧰" },
+  { name: "Tailwind CSS", level: 80, color: "#38BDF8", category: "Frontend", icon: "🎨" },
+  { name: "Cypress", level: 75, color: "#69D3A7", category: "Testing & Tools", icon: "🧪" },
+  { name: "Postman", level: 85, color: "#FF6C37", category: "Testing & Tools", icon: "📮" },
 ];
 
-const categories = ["All", "Frontend", "Backend", "DevOps", "3D"];
+const categories = ["All", ...Array.from(new Set(skills.map((s) => s.category)))];
 
 export default function SkillsVisualization() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -149,11 +87,14 @@ export default function SkillsVisualization() {
           viewport={{ once: true, margin: "-100px" }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-[#F5F5F5] mb-4">
-            Technical <span className="text-[#FF007F]">Skills</span>
+          <span className="inline-block mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#00FFFF]">
+            What I work with
+          </span>
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-[#F5F5F5] mb-4">
+            Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF007F] to-[#A020F0]">Skills</span>
           </h2>
           <p className="text-[#C0C0C0] max-w-2xl mx-auto">
-            My expertise spans across various technologies and frameworks
+            Backend, cloud-native, data and frontend technologies I use to ship production systems
           </p>
         </motion.div>
 
@@ -194,8 +135,8 @@ export default function SkillsVisualization() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          {skills.map((skill) => {
-            const colorClasses = sphereClassMap[skill.name] || { bg: "bg-white/10", border: "border-white/30" };
+          {skills.filter((skill) => sphereClassMap[skill.name]).map((skill) => {
+            const colorClasses = sphereClassMap[skill.name];
             const size = sphereSizeClass(skill.level);
             return (
               <motion.div
