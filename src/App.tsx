@@ -1,13 +1,15 @@
-import { Suspense } from "react";
+import { Suspense, lazy } from "react";
 import { useRoutes, Routes, Route } from "react-router-dom";
 import Home from "./components/home";
-import CertificatesPage from "./components/CertificatesPage";
-import ProjectDetailsPage from "./components/ProjectDetailsPage";
+
+// Secondary pages are code-split so the home page loads faster.
+const CertificatesPage = lazy(() => import("./components/CertificatesPage"));
+const ProjectDetailsPage = lazy(() => import("./components/ProjectDetailsPage"));
 import routes from "tempo-routes";
 
 function App() {
   return (
-    <Suspense fallback={<p>Loading...</p>}>
+    <Suspense fallback={<div className="min-h-screen bg-[#0D0D0D]" />}>
       <>
         <Routes>
           <Route path="/" element={<Home />} />
