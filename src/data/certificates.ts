@@ -8,6 +8,7 @@ export type Certificate = {
   tags?: string[];
   imageUrl?: string; // path like /certificates/xxx.png under public
   imageAlt?: string;
+  featured?: boolean; // shown in the home page teaser
 };
 
 // TODO: Replace the sample data with your real certificates.
@@ -52,6 +53,7 @@ export const certificates: Certificate[] = [
   },
       {
     id: "postman-api-fundamentals",
+    featured: true,
     title: "Postman API Fundamentals Student Expert",
     issuer: "Postman",
     date: "Aug 6, 2025 at 12:06 AM",
@@ -64,6 +66,7 @@ export const certificates: Certificate[] = [
   },
   {
     id: "software-engineer-intern",
+    featured: true,
     title: "Software Engineer Intern Certificate",
     issuer: "HackerRank",
     date: "08 Jul 2025",
@@ -88,6 +91,7 @@ export const certificates: Certificate[] = [
   },
     {
     id: "AWS Educate Introduction to Cloud 101",
+    featured: true,
     title: "AWS Educate Introduction to Cloud 101",
     issuer: "Amazon Web Services Training and Certification",
     date: "August 01, 2024",

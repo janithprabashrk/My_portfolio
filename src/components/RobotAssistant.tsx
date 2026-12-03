@@ -7,13 +7,13 @@ interface RobotAssistantProps {
 }
 
 const sectionMessages = {
-  hero: "Welcome to my portfolio! I'm a passionate developer specializing in modern web technologies.",
+  hero: "Welcome to my portfolio! I'm a Software Engineer specializing in Java microservices, event-driven architectures and cloud-native systems.",
   projects:
     "Here are some of my recent projects. Click on any card to learn more about them!",
   skills:
-    "These are the technologies I work with. My expertise ranges from frontend to backend development.",
+    "These are the technologies I work with, from Java/Spring Boot and Kafka to AWS EKS, Docker and React/TypeScript.",
   about:
-    "Want to know more about me? I'm a developer with a passion for creating innovative solutions.",
+    "Want to know more about me? I'm a Software Engineer at ZeroBeta, previously an intern on WSO2's API Manager team.",
   contact:
     "Let's connect! Feel free to reach out through any of these channels.",
 };
