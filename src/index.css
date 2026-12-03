@@ -70,7 +70,39 @@
   * {
     @apply border-border;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  /* Keep section headings clear of the fixed navbar when scrolled to */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  ::selection {
+    background: rgba(255, 0, 127, 0.35);
+    color: #fff;
+  }
+  /* Slim branded scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #A020F0 #0D0D0D;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0D0D0D;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#FF007F, #A020F0);
+    border-radius: 9999px;
+    border: 2px solid #0D0D0D;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
