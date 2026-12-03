@@ -25,12 +25,18 @@ const item = {
 
 export default function ProjectsShowcase() {
   const [activeFilter, setActiveFilter] = useState("All");
-  const filters = ["All", "React", "Python", "Node.js", "IoT", "PHP", "Spring Boot 3", "MongoDB", "Streamlit"];
+  const filters = ["All", "Java", "Spring Boot", "React", "TypeScript", "Node.js", "PostgreSQL", "MongoDB", "Python", "PHP", "IoT"];
+
+  // "React" also matches "React.js" / "React 18", "Spring Boot" matches "Spring Boot 3", etc.
+  const matchesFilter = (tech: string, filter: string) =>
+    tech === filter || tech === `${filter}.js` || tech.startsWith(`${filter} `);
 
   const filteredProjects =
     activeFilter === "All"
       ? projects
-  : projects.filter((project) => project.technologies.includes(activeFilter));
+      : projects.filter((project) =>
+          project.technologies.some((tech) => matchesFilter(tech, activeFilter)),
+        );
 
   return (
   <section id="projects" className="relative py-20 bg-[#0D0D0D] overflow-hidden">
@@ -55,8 +61,11 @@ export default function ProjectsShowcase() {
           viewport={{ once: true, margin: "-100px" }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-[#F5F5F5] mb-4">
-            Featured <span className="text-[#FF007F]">Projects</span>
+          <span className="inline-block mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#00FFFF]">
+            Things I've built
+          </span>
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-[#F5F5F5] mb-4">
+            Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF007F] to-[#A020F0]">Projects</span>
           </h2>
           <p className="text-[#C0C0C0] max-w-2xl mx-auto">
             Explore my latest work showcasing innovative solutions and technical
@@ -85,14 +94,14 @@ export default function ProjectsShowcase() {
 
         {/* Projects Grid */}
   <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
           variants={container}
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, margin: "-100px" }}
         >
           {filteredProjects.map((project) => (
-            <motion.div key={project.id} variants={item} className="h-[450px]">
+            <motion.div key={project.id} variants={item} layout className="h-full">
               <ProjectCard project={project} />
             </motion.div>
           ))}
