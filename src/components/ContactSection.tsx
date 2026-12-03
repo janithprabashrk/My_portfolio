@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Github, Linkedin, Twitter,Globe } from "lucide-react";
-import { SiHackerrank } from '@icons-pack/react-simple-icons';
+import { Mail, Phone, MapPin, Github, Linkedin, Globe, Download, FileText } from "lucide-react";
+import { SiHackerrank } from "@icons-pack/react-simple-icons";
+import { profile } from "../data/profile";
 import emailjs from "@emailjs/browser";
 
 export default function ContactSection() {
@@ -51,42 +52,42 @@ export default function ContactSection() {
   const contactInfo = [
     {
       icon: <Mail size={24} />,
-      text: "janithprabash944ugc@gmail.com",
-      href: "mailto:janithprabash944ugc@gmail.com",
+      text: profile.email,
+      href: `mailto:${profile.email}`,
     },
     {
       icon: <Phone size={24} />,
-      text: "0711235174",
-      href: "tel:+94711235174",
+      text: profile.phone,
+      href: profile.phoneHref,
     },
     {
       icon: <MapPin size={24} />,
-      text: "Matara District, Sri Lanka",
-      href: "https://maps.google.com",
+      text: profile.location,
+      href: "https://maps.google.com/?q=Colombo,+Sri+Lanka",
     },
   ];
 
   const socialLinks = [
     {
       icon: <Github size={24} />,
-      href: "https://github.com/janithprabashrk",
+      href: profile.github,
       label: "GitHub",
     },
     {
       icon: <Linkedin size={24} />,
-      href: "https://www.linkedin.com/in/janithrk",
+      href: profile.linkedin,
       label: "LinkedIn",
     },
     {
       icon: <SiHackerrank size={24} />,
-      href: "https://www.hackerrank.com/profile/janithprabash941",
+      href: profile.hackerrank,
       label: "HackerRank",
     },
     {
       icon: <Globe size={24} />,
-      href: "https://medium.com/@janithprabhash",
+      href: profile.medium,
       label: "Medium",
-    }
+    },
   ];
 
   return (
@@ -99,8 +100,11 @@ export default function ContactSection() {
           viewport={{ once: true, margin: "-100px" }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-[#F5F5F5] mb-4">
-            Get In <span className="text-[#FF007F]">Touch</span>
+          <span className="inline-block mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#00FFFF]">
+            Let's talk
+          </span>
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-[#F5F5F5] mb-4">
+            Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF007F] to-[#A020F0]">Touch</span>
           </h2>
           <p className="text-[#C0C0C0] max-w-2xl mx-auto">
             Have a project in mind or want to discuss opportunities? I'd love to
@@ -270,6 +274,24 @@ export default function ContactSection() {
                 ))}
               </div>
             </div>
+
+            <motion.a
+              href={profile.resumeUrl}
+              download={profile.resumeDownloadName}
+              whileHover={{ y: -3 }}
+              className="group mb-6 flex items-center justify-between gap-4 rounded-xl p-6 border border-[#FF007F]/40 bg-gradient-to-r from-[#FF007F]/15 via-[#A020F0]/10 to-transparent shadow-lg transition-colors hover:border-[#FF007F]"
+            >
+              <div className="flex items-center gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#FF007F] to-[#A020F0] text-white shadow-lg shadow-[#FF007F]/30">
+                  <FileText size={22} />
+                </div>
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-[#F5F5F5]">My Resume</h3>
+                  <p className="text-sm text-[#C0C0C0]">Full experience, projects and education (PDF)</p>
+                </div>
+              </div>
+              <Download size={22} className="shrink-0 text-[#FF77AA] transition-transform group-hover:translate-y-0.5" />
+            </motion.a>
 
             <div className="bg-[#1A1A1A] rounded-xl p-6 border border-[#1A1A1A] shadow-lg">
               <h3 className="text-xl font-semibold text-[#F5F5F5] mb-6">

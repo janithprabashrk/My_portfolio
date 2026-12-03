@@ -10,25 +10,45 @@ interface TimelineItem {
 
 const timelineItems: TimelineItem[] = [
   {
-    year: "Nov 2025 - Present",
-    title: "Software Engineering Intern at WSO2",
+    year: "Jul 2026 - Present",
+    title: "Software Engineer at ZeroBeta (Institutional Fintech)",
     description:
-      "Working on-site at WSO2 in Colombo, contributing to enterprise software solutions and gaining industry experience in software engineering.",
+      "Event-driven Java/Spring Boot and Kafka services, AWS EKS deployments, and type-safe React/Next.js risk and collateral portals.",
     icon: <Briefcase size={20} />,
   },
   {
-    year: "2025 - Present",
-    title: "Treasurer of UCSC IEEE CS Chapter", 
+    year: "Nov 2025 - Apr 2026",
+    title: "Software Engineer Intern at WSO2 (API Manager Team)",
     description:
-      "Managing financial operations, budgeting for technical events, and ensuring transparency in fund allocation for the Computer Science Chapter.",
+      "API lifecycle governance engine in Java/OSGi and an AI-assisted duplicate API detection pipeline (MinHash/LSH + vector embeddings).",
+    icon: <Briefcase size={20} />,
+  },
+  {
+    year: "2025 - 2026",
+    title: "Treasurer of UCSC IEEE CS Chapter",
+    description:
+      "Managing financial operations, budgeting for technical events, and ensuring transparency in fund allocation for the Computer Society Chapter.",
+    icon: <Briefcase size={20} />,
+  },
+  {
+    year: "2025",
+    title: "Technology & Programming Tutor, UCSC Exploration Club",
+    description:
+      "Taught technology and programming fundamentals to students through the UCSC Exploration Club.",
     icon: <Briefcase size={20} />,
   },
   {
     year: "2024 - 2025",
-    title: "Design Master of UCSC CS Chapter",
+    title: "Design Master & ExCo Member, UCSC IEEE CS Chapter",
     description:
-      "Leading design initiatives and creative projects for the Computer Science Chapter.",
+      "Leading design initiatives and creative projects as a member of the Executive Committee of the Computer Society Chapter.",
     icon: <Briefcase size={20} />,
+  },
+  {
+    year: "2024",
+    title: "30th Place, MoraXtreme 9.0",
+    description: "Algorithmic programming contest hosted by the University of Moratuwa.",
+    icon: <Award size={20} />,
   },
   {
     year: "2022 - Present",
@@ -51,16 +71,17 @@ const timelineItems: TimelineItem[] = [
     icon: <Briefcase size={20} />,
   },
   {
-    year: "May 2023 - 2027",
+    year: "May 2023 - Aug 2026",
     title: "B.Sc. Computer Science",
     description:
-      "University of Colombo School of Computing. Member of IEEE CS Chapter UCSC and Design Master of IEEE CS Chapter of UCSC.",
+      "University of Colombo School of Computing. Second Class Upper Division (GPA 3.34), Director's List (Year 3, Semester 1). Treasurer and Design Master of the IEEE CS Chapter of UCSC.",
     icon: <Award size={20} />,
   },
   {
     year: "Feb 2011 - Mar 2022",
-    title: "Rahula College",
-    description: "Member of science society.",
+    title: "Rahula College, Matara",
+    description:
+      "G.C.E. Advanced Level, Physical Science stream: Z-score 1.7091 (Physics A, Chemistry A, Combined Maths C). Member of the science society.",
     icon: <Award size={20} />,
   },
 ];
@@ -76,12 +97,15 @@ export default function AboutSection() {
           viewport={{ once: true, margin: "-100px" }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-[#F5F5F5] mb-4">
-            About <span className="text-[#FF007F]">Me</span>
+          <span className="inline-block mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-[#00FFFF]">
+            Get to know me
+          </span>
+          <h2 className="font-display text-3xl md:text-5xl font-bold text-[#F5F5F5] mb-4">
+            About <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF007F] to-[#A020F0]">Me</span>
           </h2>
           <p className="text-[#C0C0C0] max-w-2xl mx-auto">
-            My journey in web development and the experiences that shaped my
-            career
+            My journey in software engineering and the experiences that shaped
+            my career
           </p>
         </motion.div>
 
@@ -92,40 +116,49 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             viewport={{ once: true, margin: "-100px" }}
-            className="bg-[#1A1A1A] rounded-xl p-6 border border-[#1A1A1A] shadow-lg"
+            className="self-start lg:sticky lg:top-24 bg-[#1A1A1A]/80 backdrop-blur-sm rounded-2xl p-6 md:p-8 border border-[#392e4e] shadow-lg shadow-[#A020F0]/10"
           >
-            <h3 className="text-2xl font-semibold text-[#F5F5F5] mb-4">
+            <h3 className="font-display text-2xl font-semibold text-[#F5F5F5] mb-4">
               My Story
             </h3>
             <p className="text-[#C0C0C0] mb-4">
-              As a Computer Science student at the University of Colombo School
-              of Computing, I'm passionate about technology, innovation, and
-              problem-solving. With hands-on experience in web development,
-              software engineering, data science, network analysis, and
-              functional programming, I'm eager to apply my skills to impactful
-              projects.
+              I'm a Software Engineer and Computer Science graduate (Second
+              Class Upper Division) from the University of Colombo School of
+              Computing, specializing in scalable Java 17/Spring Boot
+              microservices, event-driven architectures, and cloud-native
+              applications on AWS (EKS) and Docker.
             </p>
             <p className="text-[#C0C0C0] mb-4">
-              I'm also keen on pursuing DevOps engineering in the future. My
-              journey in tech began during my school years where I developed a
-              fascination for creating digital solutions that make a difference.
+              At ZeroBeta I build institutional fintech platforms: Kafka-driven
+              market data and financial services, Kubernetes deployments, and
+              type-safe React/Next.js risk and collateral portals. Before that,
+              on WSO2's API Manager team, I built enterprise API governance
+              middleware and an AI-assisted duplicate API detection pipeline.
             </p>
             <p className="text-[#C0C0C0]">
-              When I'm not coding, you can find me exploring new technologies,
-              contributing to open-source projects, or sharing my knowledge
-              through technical articles and mentoring.
+              My journey in tech began during my school years on the school web
+              team. Outside work I've served as Treasurer and Design Master of
+              the IEEE Computer Society at UCSC, tutored programming at the UCSC
+              Exploration Club, and competed in algorithmic programming contests
+              and Taekwondo.
             </p>
 
             <div className="mt-6 grid grid-cols-2 gap-4">
               <div className="flex items-center">
-                <Calendar size={20} className="text-[#00FFFF] mr-2" />
-                <span className="text-[#C0C0C0]">Education: 2023-2027</span>
+                <Briefcase size={20} className="text-[#00FFFF] mr-2" />
+                <span className="text-[#C0C0C0]">Software Engineer, ZeroBeta</span>
               </div>
               <div className="flex items-center">
                 <MapPin size={20} className="text-[#00FFFF] mr-2" />
-                <span className="text-[#C0C0C0]">
-                  Matara District, Sri Lanka
-                </span>
+                <span className="text-[#C0C0C0]">Colombo, Sri Lanka</span>
+              </div>
+              <div className="flex items-center">
+                <Calendar size={20} className="text-[#00FFFF] mr-2" />
+                <span className="text-[#C0C0C0]">B.Sc. CS, UCSC (2023-2026)</span>
+              </div>
+              <div className="flex items-center">
+                <Award size={20} className="text-[#00FFFF] mr-2" />
+                <span className="text-[#C0C0C0]">GPA 3.34 · Director's List</span>
               </div>
             </div>
           </motion.div>
@@ -137,8 +170,8 @@ export default function AboutSection() {
             transition={{ duration: 0.5, delay: 0.4 }}
             viewport={{ once: true, margin: "-100px" }}
           >
-            <h3 className="text-2xl font-semibold text-[#F5F5F5] mb-6">
-              Experience Timeline
+            <h3 className="font-display text-2xl font-semibold text-[#F5F5F5] mb-6">
+              My Journey
             </h3>
 
             <div className="relative border-l-2 border-[#FF007F]/50 pl-6 ml-3">
@@ -154,12 +187,12 @@ export default function AboutSection() {
                   <div className="absolute -left-9 flex items-center justify-center w-6 h-6 rounded-full bg-[#A020F0] text-[#F5F5F5]">
                     {item.icon}
                   </div>
-                  <div className="bg-[#1A1A1A] rounded-lg p-4 border border-[#1A1A1A]">
-                    <div className="flex justify-between items-center mb-2">
+                  <div className="bg-[#1A1A1A] rounded-xl p-4 border border-[#1A1A1A] transition-colors duration-300 hover:border-[#A020F0]/50">
+                    <div className="flex flex-wrap justify-between items-start gap-2 mb-2">
                       <h4 className="text-lg font-medium text-[#F5F5F5]">
                         {item.title}
                       </h4>
-                      <span className="text-sm font-semibold px-2 py-1 rounded bg-[#1A1A1A] text-[#00FFFF]">
+                      <span className="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-[#00FFFF]/10 border border-[#00FFFF]/20 text-[#00FFFF]">
                         {item.year}
                       </span>
                     </div>
